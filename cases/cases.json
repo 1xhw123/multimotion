@@ -1,0 +1,42 @@
+[
+  {
+    "case_id": "case1_two_cats",
+    "source_prompt": "Two cats are playing with a toy.",
+    "target_prompt": "A fox and a rabbit are playing.",
+    "subject_phrases": ["fox", "rabbit"],
+    "ref_video": "cases/case1_two_cats/ref.mp4",
+    "masks_npz": "cases/case1_two_cats/masks.npz",
+    "target_first_frame": "cases/case1_two_cats/target_first_frame.png",
+    "seed": 42
+  },
+  {
+    "case_id": "case2_dog_and_cat",
+    "source_prompt": "A dog and a cat are playing.",
+    "target_prompt": "A sheep and a badger are playing in the grass.",
+    "subject_phrases": ["sheep", "badger"],
+    "ref_video": "cases/case2_dog_and_cat/ref.mp4",
+    "masks_npz": "cases/case2_dog_and_cat/masks.npz",
+    "target_first_frame": "cases/case2_dog_and_cat/target_first_frame.png",
+    "seed": 42
+  },
+  {
+    "case_id": "case3_two_dogs",
+    "source_prompt": "Two dogs are looking around.",
+    "target_prompt": "Two koalas are looking around.",
+    "subject_phrases": null,
+    "ref_video": "cases/case3_two_dogs/ref.mp4",
+    "masks_npz": "cases/case3_two_dogs/masks.npz",
+    "target_first_frame": "cases/case3_two_dogs/target_first_frame.png",
+    "seed": 42
+  },
+  {
+    "case_id": "case4_two_bears",
+    "source_prompt": "Two bears are eating.",
+    "target_prompt": "A camel and a panda are eating.",
+    "subject_phrases": ["camel", "panda"],
+    "ref_video": "cases/case4_two_bears/ref.mp4",
+    "masks_npz": "cases/case4_two_bears/masks.npz",
+    "target_first_frame": "cases/case4_two_bears/target_first_frame.png",
+    "seed": 42
+  }
+]

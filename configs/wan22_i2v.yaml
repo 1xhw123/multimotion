@@ -1,0 +1,58 @@
+# MultiMotion Training-Free Configuration for Wan2.2-TI2V-5B (I2V & T2V)
+# Single source of truth matching Wan22Config field-for-field.
+
+model:
+  model_path: "checkpoints/Wan2.2-TI2V-5B-Diffusers"
+  raw_shards_dir: null               # Optional: path to native Wan2.2 transformer safetensors shards
+  vae_path: null                     # Optional: override VAE path when using raw_shards_dir
+  text_encoder_path: null            # Optional: override UMT5/tokenizer path when using raw_shards_dir
+  clip_model_path: "checkpoints/clip-vit-base-patch32"
+  sam2_checkpoint: "checkpoints/sam2.1-hiera-large/sam2.1_hiera_large.pt"
+  sam2_config: "configs/sam2.1/sam2.1_hiera_l.yaml"
+  dtype: "bfloat16"
+  device: "cuda"
+
+video:
+  mode: "i2v"                        # i2v (recommended, uses target first frame) | t2v (pure text-to-video)
+  num_frames: 49                     # Must satisfy 4n + 1
+  height: 480                        # Must be divisible by 32 (e.g. 480x704 or 544x832)
+  width: 704
+  fps: 16
+
+sampling:
+  solver_name: "rectpc"              # rectpc (Eq. 11-12, recommended) | unipc | dpm++ | ddim
+  rectpc_order: 3
+  midpoint_weight: 0.5
+  midpoint_min_sigma: 0.0
+  corrector_mode: "lambda_midpoint"
+  num_inference_steps: 50
+  flow_shift: 5.0
+  guidance_scale: 5.0
+  negative_prompt: "Bright tones, overexposed, static, blurred details, subtitles, style, works, paintings, images, static, overall gray, worst quality, low quality, JPEG compression residue, ugly, incomplete, extra fingers, poorly drawn hands, poorly drawn faces, deformed, disfigured, misshapen limbs, fused fingers, still picture, messy background, three legs, many people in the background, walking backwards, human hand, person"
+  seed: 42
+
+guidance:
+  # Decoupled attn1 motion transfer: early Key-only routing + mid-block V2V logit blending (zero Value leakage)
+  k_blocks: [0, 1, 2]
+  k_fg: 0.85
+  v2v_blocks: [4, 6, 8, 10, 12, 14, 16, 18, 20]
+  alpha_fg: 0.80
+  bg_ratio: 0.65
+  f0_keep: true
+  inj_end_step: 18
+  mdma_end_step: 30
+
+  # Dual latent optimization: Occlusion-Aware Decoupled Mask-AMF (Eq. 1 & 10) + Bidirectional MTA-Loss
+  amf_blocks: [14, 18]
+  amf_end_step: 14
+  opt_steps: 3
+  lr_start: 0.003
+  lr_end: 0.0008
+  w_amf: 1.0
+  w_mta: 3.5
+  bidir_mta: true
+  amf_temp: 2.0
+  bg_grad_scale: 0.25
+  grad_clip_norm: 1.5
+  mask_threshold: 0.35
+  occlusion_alpha: 2.0

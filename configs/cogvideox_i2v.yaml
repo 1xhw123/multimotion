@@ -1,0 +1,51 @@
+# MultiMotion Training-Free Configuration for CogVideoX-5B-I2V
+# Single source of truth matching CogVideoXConfig field-for-field.
+
+model:
+  model_path: "checkpoints/CogVideoX-5b-I2V"
+  clip_model_path: "checkpoints/clip-vit-base-patch32"
+  sam2_checkpoint: "checkpoints/sam2.1-hiera-large/sam2.1_hiera_large.pt"
+  sam2_config: "configs/sam2.1/sam2.1_hiera_l.yaml"
+  dtype: "bfloat16"
+  device: "cuda"
+
+video:
+  num_frames: 49
+  height: 480
+  width: 720
+  fps: 8
+
+sampling:
+  num_inference_steps: 50
+  guidance_scale: 6.0
+  negative_prompt: ""
+  seed: 42
+
+guidance:
+  # Foreground-masked early K/V injection (v_bg = 0 always, f0_keep preserves target frame 0)
+  inj_blocks: [0, 1]
+  k_fg: 1.0
+  v_fg: 0.35
+  bg_k_ratio: 0.70
+  f0_keep: true
+  inj_end_step: 12
+  mdma_end_step: 25
+
+  # Marginal-preserving chained DIS optical flow + SAM 2 mask-guided warped Gaussian noise
+  warp_rho: 0.85
+  mask_warp: true
+
+  # Dual latent optimization: Occlusion-Aware Decoupled Mask-AMF (Eq. 1, 3, 10) + MTA-Loss
+  amf_blocks: [16, 20]
+  amf_end_step: 16
+  opt_steps: 5
+  lr_start: 0.0075
+  lr_end: 0.0025
+  w_amf: 1.0
+  w_mta: 3.5
+  bidir_mta: false
+  amf_temp: 2.0
+  bg_grad_scale: 0.90
+  grad_clip_norm: 1.5
+  mask_threshold: 0.35
+  occlusion_alpha: 2.0
